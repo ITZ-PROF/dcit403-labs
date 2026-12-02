@@ -1,0 +1,19 @@
+Question: What is GHS 100 minus GHS 25?
+
+Thought: Try the subtraction.
+Action: mystery_tool
+Action Input: 100-25
+
+Observation: Unknown action 'mystery_tool'. Choose calculator, wiki_lookup, or finish and use the required format.
+
+Thought: Use the calculator after the unknown action failure.
+Action: calculator
+Action Input: 100-25
+
+Observation: 75
+
+Thought: The subtraction is complete.
+Action: finish
+Action Input: GHS 75
+
+Finish: GHS 75

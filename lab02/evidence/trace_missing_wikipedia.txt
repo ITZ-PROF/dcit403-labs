@@ -1,0 +1,13 @@
+Question: Tell me about the fictional place Ketascope.
+
+Thought: Search for the place.
+Action: wiki_lookup
+Action Input: Ketascope
+
+Observation: No Wikipedia page found for 'Ketascope'.
+
+Thought: The lookup found no page, so I should state that.
+Action: finish
+Action Input: I could not find a Wikipedia page for Ketascope.
+
+Finish: I could not find a Wikipedia page for Ketascope.

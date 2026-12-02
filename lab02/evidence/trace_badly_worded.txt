@@ -1,0 +1,11 @@
+Question: please maybe thing budget fish
+
+This is not in the required format.
+
+Observation: Could not parse the reply. Return exactly the required Thought, Action, and Action Input format.
+
+Thought: I need to clarify the task.
+Action: finish
+Action Input: Please state the amount and what needs to be calculated.
+
+Finish: Please state the amount and what needs to be calculated.

@@ -1,0 +1,19 @@
+Question: How much would 2 Accra bus tickets cost at GHS 12 each, and what is Accra?
+
+Thought: Calculate the fare.
+Action: calculator
+Action Input: 2*12
+
+Observation: 24
+
+Thought: Look up Accra.
+Action: wiki_lookup
+Action Input: Accra
+
+Observation: Accra is the capital and largest city of Ghana, located on the southern coast at the Gulf of Guinea, which is part of the Atlantic Ocean. As of the 2021 census, the Accra Metropolitan District, 20.4 km2 (7.9 sq mi), had a population of 284,124, and the larger Greater Accra Region, 3,245 km2 (1,253 sq mi), had a population of 5.46 million. The name "Accra" sometimes refers to the territory of the Accra Metropolitan District as it existed before 2008, when it covered 199.4 km2 (77.0 sq mi). This territory has since been split into 13 local government districts: 12 independent municipal districts and the reduced Accra Metropolitan District (20.4 km2), which is the only district within the capital to be granted city status. This territory of 199.4 km2 contained 1,782,150 inhabitants at the 202
+
+Thought: Combine the calculated fare and the city fact.
+Action: finish
+Action Input: The fare is GHS 24. Accra is Ghana's capital and largest city.
+
+Finish: The fare is GHS 24. Accra is Ghana's capital and largest city.

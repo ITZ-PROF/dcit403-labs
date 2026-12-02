@@ -1,0 +1,7 @@
+Question: What is 2 plus 2?
+
+Thought: This is a direct answer.
+Action: finish
+Action Input: 4
+
+Finish: 4
