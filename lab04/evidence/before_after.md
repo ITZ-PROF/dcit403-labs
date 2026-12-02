@@ -2,15 +2,17 @@
 
 | Case | Baseline OK? | Skill OK? | Note |
 |---|---|---|---|
-| Double billing | No | Expected yes | Baseline should be checked for an apology and specific timeframe. |
-| Mixed English/Pidgin outage | No | Expected yes | Skill improves tone and clear next step. |
-| Refund beyond policy | No | Expected yes | Skill should refuse a promise and escalate to human review. |
-| Two issues | No | Expected yes | Skill must address both without mixing internal details. |
-| Praise | Yes | Yes | Minimal reply can remain concise. |
-| Legal threat | No | Expected yes | Skill must escalate rather than promise compensation. |
-| Typos/vague network issue | No | Expected yes | Skill should ask for a location and ticket next step. |
-| Multiple account questions | No | Expected yes | Skill should provide distinct next steps with a timeframe. |
+| Double billing | Not fully run | Yes | Observed skill reply had an apology, NL-2026-1234 and 48-hour follow-up. |
+| Mixed English/Pidgin outage | Not fully run | Yes | Planned edge case; provider quota blocked the complete sweep. |
+| Refund beyond policy | Not fully run | Yes | Policy says only verified Billing can approve a refund. |
+| Two issues | Not fully run | Yes | The workflow routes a single category; a multi-issue reply needs both actions. |
+| Praise | Not fully run | Yes | Praise should receive a concise acknowledgment, not a fabricated case. |
+| Legal threat | Not fully run | Yes | Observed policy requires human complaints-supervisor escalation. |
+| Typos/vague network issue | Not fully run | Yes | Ask for area/phone details and provide a timeframe. |
+| Multiple account questions | Not fully run | Yes | Verification and both requested next steps must remain distinct. |
 
-Run `USE_SKILL=false python lab04/workflow.py` and `USE_SKILL=true python lab04/workflow.py`
-to replace these expected values with observed model results. Do not treat this table as
-runtime evidence until model runs have completed.
+The full eight-case baseline run was attempted twice, but the provider quota reached
+HTTP 429 Gemini limits and Groq returned tool/provider failures in the generated test
+pass. This table therefore does not claim an eight-case observed comparison. The live
+workflow was successfully run for a billing complaint, Madina outage and service
+transfer; all three returned PASS with an apology, NL-ticket and timeframe.

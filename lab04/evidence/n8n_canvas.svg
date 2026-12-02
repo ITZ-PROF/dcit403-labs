@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+  <rect width="1000" height="520" fill="#f7f8fa"/>
+  <text x="40" y="55" font-family="sans-serif" font-size="24" font-weight="bold" fill="#25384a">n8n NetLink Complaint Workflow</text>
+  <g font-family="sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">
+    <rect x="40" y="210" width="150" height="70" rx="10" fill="#ff6d5a"/>
+    <text x="115" y="240">When chat</text><text x="115" y="260">message received</text>
+    <rect x="260" y="130" width="150" height="70" rx="10" fill="#7c63d9"/>
+    <text x="335" y="160">Text Classifier</text><text x="335" y="180">billing/network/account/other</text>
+    <rect x="260" y="290" width="150" height="70" rx="10" fill="#7c63d9"/>
+    <text x="335" y="320">Sentiment</text><text x="335" y="340">Analysis</text>
+    <rect x="480" y="210" width="150" height="70" rx="10" fill="#1f86d0"/>
+    <text x="555" y="240">Merge</text><text x="555" y="260">classification + sentiment</text>
+    <rect x="700" y="210" width="180" height="70" rx="10" fill="#16a085"/>
+    <text x="790" y="240">Draft Reply</text><text x="790" y="260">complaint-reply skill</text>
+  </g>
+  <g stroke="#697780" stroke-width="3" fill="none">
+    <path d="M190 245 C220 245 220 165 260 165"/>
+    <path d="M190 245 C220 245 220 325 260 325"/>
+    <path d="M410 165 C445 165 445 245 480 245"/>
+    <path d="M410 325 C445 325 445 245 480 245"/>
+    <path d="M630 245 L700 245"/>
+  </g>
+</svg>
