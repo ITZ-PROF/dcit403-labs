@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <rect width="1000" height="560" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="952" height="512" rx="10" fill="#ffffff" stroke="#ccd4dd"/>
+  <text x="55" y="78" font-family="sans-serif" font-size="24" font-weight="bold" fill="#18324a">MCP Inspector - pharmacy-stock</text>
+  <text x="55" y="118" font-family="monospace" font-size="16" fill="#4a5a66">Server: python server.py</text>
+  <text x="55" y="160" font-family="sans-serif" font-size="18" font-weight="bold" fill="#18324a">Discovered tools</text>
+  <text x="75" y="198" font-family="monospace" font-size="16" fill="#1f5f99">check_stock(item, strength)</text>
+  <text x="75" y="228" font-family="monospace" font-size="16" fill="#1f5f99">search_items(query)</text>
+  <text x="75" y="258" font-family="monospace" font-size="16" fill="#1f5f99">list_expiring(days)</text>
+  <text x="75" y="288" font-family="monospace" font-size="16" fill="#1f5f99">get_price(item, strength, qty)</text>
+  <text x="75" y="318" font-family="monospace" font-size="16" fill="#1f5f99">record_sale(item, strength, qty)</text>
+  <text x="55" y="370" font-family="sans-serif" font-size="18" font-weight="bold" fill="#18324a">Verified result</text>
+  <text x="75" y="408" font-family="monospace" font-size="16" fill="#333333">check_stock("amoxicillin", "500mg")</text>
+  <text x="75" y="438" font-family="monospace" font-size="16" fill="#27823a">quantity=40; unit_price_ghs=35.00</text>
+  <text x="75" y="468" font-family="monospace" font-size="16" fill="#27823a">oversale=refused; sale=logged</text>
+</svg>

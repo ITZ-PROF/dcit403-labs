@@ -8,7 +8,7 @@ from litellm import completion
 
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL")
-DATA = "data/pharmacy_stock.csv"
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "pharmacy_stock.csv")
 
 
 def check_stock(item: str, strength: str = "") -> list[dict]:

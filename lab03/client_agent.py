@@ -8,13 +8,15 @@ import asyncio
 import json
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 from litellm import acompletion
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-load_dotenv()
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT.parent / ".env")
 MODEL = os.getenv("LLM_MODEL")
 MAX_STEPS = 6
 
@@ -37,17 +39,24 @@ params = StdioServerParameters(command=sys.executable, args=["server.py"])
 
 
 async def ask(session: ClientSession, schemas: list[dict], question: str) -> str:
+    if not MODEL:
+        return "LLM_MODEL is not set. Add it to .env and try again."
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
-        resp = await acompletion(model=MODEL, messages=messages,
-                                 tools=schemas, temperature=0)
+        try:
+            resp = await acompletion(model=MODEL, messages=messages,
+                                     tools=schemas, temperature=0)
+        except Exception as exc:
+            return f"Model/tool-call error: {exc.__class__.__name__}. The MCP connection is intact; no stock action was taken."
         msg = resp.choices[0].message
         messages.append(msg.model_dump())
         if not msg.tool_calls:
             return msg.content
         for tc in msg.tool_calls:
             args = json.loads(tc.function.arguments or "{}")
+            if tc.function.name == "search_items" and "query" not in args:
+                args["query"] = question
             print(f"   -> tool call: {tc.function.name}({args})")
             result = await session.call_tool(tc.function.name, args)
             text = "\n".join(c.text for c in result.content if hasattr(c, "text"))
