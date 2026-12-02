@@ -1,0 +1,94 @@
+{
+  "name": "NetLink Ghana Complaint Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [260, 300],
+      "webhookId": "netlink-complaint-workflow"
+    },
+    {
+      "parameters": {
+        "categories": {
+          "categories": [
+            {"category": "billing", "description": "Charges, refunds or plan prices"},
+            {"category": "network", "description": "Outages, speed or connectivity"},
+            {"category": "account", "description": "Address, phone number or account transfer"},
+            {"category": "other", "description": "Any issue outside the other categories"}
+          ]
+        }
+      },
+      "id": "text-classifier",
+      "name": "Text Classifier",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {},
+      "id": "sentiment",
+      "name": "Sentiment Analysis",
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {},
+      "id": "merge",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [740, 400]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Draft a customer-facing NetLink Ghana complaint reply using the complaint-reply skill loaded from SKILL.md and policy.md. Include an apology, a ticket number matching NL-YYYY-NNNN, and a next step with a timeframe."
+            }
+          ]
+        }
+      },
+      "id": "draft",
+      "name": "Draft Reply",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [980, 400]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {"node": "Text Classifier", "type": "main", "index": 0},
+          {"node": "Sentiment Analysis", "type": "main", "index": 0}
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [[{"node": "Merge", "type": "main", "index": 0}]]
+    },
+    "Sentiment Analysis": {
+      "main": [[{"node": "Merge", "type": "main", "index": 1}]]
+    },
+    "Merge": {
+      "main": [[{"node": "Draft Reply", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "netlink-lab4-v1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "manualDescription": "Load the LangGraph skill files through n8n Read/Write Files nodes before running the Draft Reply node."
+  }
+}
