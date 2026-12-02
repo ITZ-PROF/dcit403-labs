@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
+  <rect width="920" height="520" fill="#f7f7f7"/>
+  <rect x="30" y="30" width="860" height="460" rx="12" fill="#ffffff" stroke="#cccccc"/>
+  <text x="60" y="78" font-family="monospace" font-size="20" fill="#222222">Campus Info Bot conversation</text>
+  <text x="60" y="125" font-family="monospace" font-size="16" fill="#555555">You: Where is the Undergraduate Office?</text>
+  <text x="60" y="155" font-family="monospace" font-size="16" fill="#1f5f99">Bot: Room 204, Block C.</text>
+  <text x="60" y="205" font-family="monospace" font-size="16" fill="#555555">You: When does it open?</text>
+  <text x="60" y="235" font-family="monospace" font-size="16" fill="#1f5f99">Bot: Monday to Friday, 9:00 to 16:00.</text>
+  <text x="60" y="285" font-family="monospace" font-size="16" fill="#555555">You: How do I report a lost student card?</text>
+  <text x="60" y="315" font-family="monospace" font-size="16" fill="#1f5f99">Bot: Report it to the Undergraduate Office.</text>
+  <text x="60" y="365" font-family="monospace" font-size="16" fill="#555555">You: Register me for DCIT 403.</text>
+  <text x="60" y="395" font-family="monospace" font-size="16" fill="#1f5f99">Bot: I cannot register or change records. Use the student portal.</text>
+</svg>

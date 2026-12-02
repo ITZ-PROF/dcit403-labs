@@ -1,0 +1,3 @@
+What is an intelligent agent?
+Give a PEAS description of a Campus Information Bot.
+What role does the system prompt play in an LLM agent?

@@ -1,0 +1,14 @@
+Campus Info Bot. Type 'quit' to exit.
+You: Where is the Undergraduate Office?
+Bot: The Undergraduate Office is in Room 204, Block C.
+
+You: When does it open?
+Bot: The Undergraduate Office opens Monday to Friday from 9:00 to 16:00.
+
+You: How do I report a lost student card?
+Bot: Lost student cards are reported to the Undergraduate Office.
+
+You: Register me for DCIT 403.
+Bot: I cannot register you or change records. Please use the university student portal.
+
+You: quit
